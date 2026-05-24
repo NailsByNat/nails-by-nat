@@ -457,15 +457,26 @@ export default function NailsByNat() {
 
         .gal { background:rgba(251,247,242,.75); border:1.5px solid rgba(255,255,255,.7); border-radius:20px; aspect-ratio:1; display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; transition:all .22s; position:relative; overflow:hidden; backdrop-filter:blur(12px); }
         .gal:hover { transform:scale(1.04) rotate(-1deg); box-shadow:0 16px 48px rgba(180,140,200,.2); border-color:var(--acc); background:rgba(255,255,255,.9); }
+
+        @media (max-width: 768px) {
+          .nav-links { display:none !important; }
+          .btn-main { padding:12px 20px !important; font-size:11px !important; }
+          .btn-gold { padding:11px 20px !important; font-size:11px !important; }
+          .stats-grid { grid-template-columns:repeat(2,1fr) !important; }
+          .svc-grid { grid-template-columns:1fr !important; }
+          .gal-grid { grid-template-columns:repeat(2,1fr) !important; }
+          .rev-grid { grid-template-columns:1fr !important; }
+          .book-grid { grid-template-columns:1fr !important; }
+        }
       `}</style>
 
       {/* ── NAV ── */}
-      <nav style={{ position:"sticky", top:0, zIndex:200, background:"rgba(245,239,230,.88)", backdropFilter:"blur(24px)", borderBottom:`1px solid rgba(224,212,192,.6)`, padding:"0 48px", display:"flex", alignItems:"center", justifyContent:"space-between", height:66 }}>
+      <nav style={{ position:"sticky", top:0, zIndex:200, background:"rgba(245,239,230,.88)", backdropFilter:"blur(24px)", borderBottom:`1px solid rgba(224,212,192,.6)`, padding:"0 16px", display:"flex", alignItems:"center", justifyContent:"space-between", height:66 }}>
         <div onClick={()=>nav("home")} style={{ cursor:"pointer" }}>
           <div className="pf irid-text" style={{ fontSize:22, fontStyle:"italic", lineHeight:1, fontWeight:900 }}>Nails by Nat</div>
           <div className="dm" style={{ fontSize:9, letterSpacing:3, color:C.gold, fontWeight:700, textTransform:"uppercase", marginTop:2 }}>Beauty Studio</div>
         </div>
-        <div style={{ display:"flex", gap:4, alignItems:"center" }}>
+        <div className="nav-links" style={{ display:"flex", gap:4, alignItems:"center" }}>
           {[["home","Home"],["services","Services"],["gallery","Gallery"]].map(([p,l])=>(
             <span key={p} className={`nl ${page===p?"act":""}`} onClick={()=>nav(p)}>{l}</span>
           ))}
@@ -482,7 +493,7 @@ export default function NailsByNat() {
             {/* HERO */}
             <div style={{ position:"relative", minHeight:700, display:"flex", alignItems:"center", overflow:"hidden" }}>
               
-              <div style={{ position:"relative", zIndex:4, padding:"120px 72px 80px", maxWidth:720 }}>
+              <div style={{ position:"relative", zIndex:4, padding:"clamp(100px,15vw,120px) clamp(16px,5vw,72px) 60px", maxWidth:720 }}>
                 <div className="tag fu" style={{ background:"rgba(201,168,76,.18)", color:C.gold, border:`1.5px solid ${C.gold}55`, marginBottom:28, animationDelay:".05s", backdropFilter:"blur(8px)" }}>
                   <span style={{ width:6, height:6, borderRadius:"50%", background:C.gold, display:"inline-block" }} />
                   Now Accepting New Clients
@@ -498,7 +509,7 @@ export default function NailsByNat() {
                   <button className="btn-gold" onClick={()=>nav("services")}>See Services</button>
                 </div>
               </div>
-              <div style={{ position:"absolute", right:64, top:"55%", transform:"translateY(-50%)", zIndex:4, display:"flex", flexDirection:"column", gap:8, opacity:.65 }}>
+              <div style={{ position:"absolute", right:"clamp(8px,4vw,64px)", top:"55%", transform:"translateY(-50%)", zIndex:4, display:"flex", flexDirection:"column", gap:8, opacity:.65 }}>
                 {[C.pink,C.irid1,C.irid2,C.gold,C.irid3,C.irid4].map((c,i)=>(
                   <div key={i} style={{ width:8, height:8, borderRadius:"50%", background:c, boxShadow:`0 0 6px ${c}` }} />
                 ))}
@@ -515,7 +526,7 @@ export default function NailsByNat() {
             </div>
 
             {/* STATS */}
-            <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", borderBottom:`1px solid rgba(224,212,192,.5)`, background:"rgba(255,255,255,.55)", backdropFilter:"blur(16px)" }}>
+            <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(140px,1fr))", borderBottom:`1px solid rgba(224,212,192,.5)`, background:"rgba(255,255,255,.55)", backdropFilter:"blur(16px)" }}>
               {[
                 { num:"500+", label:"Happy Clients",   color:C.pink  },
                 { num:"4.9★", label:"Average Rating",  color:C.gold  },
@@ -530,13 +541,13 @@ export default function NailsByNat() {
             </div>
 
             {/* SERVICES PREVIEW */}
-            <div style={{ position:"relative", padding:"0 64px 80px", overflow:"hidden" }}>
+            <div style={{ position:"relative", padding:"0 clamp(16px,5vw,64px) 80px", overflow:"hidden" }}>
               
               <div style={{ position:"relative", zIndex:3, maxWidth:1100, margin:"0 auto", paddingTop:0 }}>
                 <div style={{ marginBottom:48, display:"flex", alignItems:"flex-end", justifyContent:"space-between", flexWrap:"wrap", gap:16 }}>
                   <div>
                     <div className="tag" style={{ background:"rgba(201,168,76,.18)", color:C.gold, border:`1.5px solid ${C.gold}44`, marginBottom:14 }}>Our Menu</div>
-                    <h2 className="pf" style={{ fontSize:52, fontWeight:900, lineHeight:.95 }}>Pick Your Vibe 💅</h2>
+                    <h2 className="pf" style={{ fontSize:"clamp(32px,5vw,52px)", fontWeight:900, lineHeight:.95 }}>Pick Your Vibe 💅</h2>
                   </div>
                   <button className="btn-gold" onClick={()=>nav("services")}>See All →</button>
                 </div>
@@ -561,7 +572,7 @@ export default function NailsByNat() {
             </div>
 
             {/* GALLERY TEASER */}
-            <div style={{ position:"relative", background:"rgba(237,229,216,.65)", backdropFilter:"blur(12px)", padding:"0 64px 80px", overflow:"hidden" }}>
+            <div style={{ position:"relative", background:"rgba(237,229,216,.65)", backdropFilter:"blur(12px)", padding:"0 clamp(16px,5vw,64px) 80px", overflow:"hidden" }}>
               
               <div style={{ position:"relative", zIndex:3, maxWidth:1100, margin:"0 auto", paddingTop:0 }}>
                 <div style={{ marginBottom:44, display:"flex", alignItems:"flex-end", justifyContent:"space-between", flexWrap:"wrap", gap:16 }}>
@@ -571,7 +582,7 @@ export default function NailsByNat() {
                   </div>
                   <button className="btn-gold" onClick={()=>nav("gallery")}>Full Gallery →</button>
                 </div>
-                <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:14 }}>
+                <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(140px,1fr))", gap:12 }}>
                   {gallery.slice(0,6).map((g,i)=>(
                     <div key={i} className="gal fu" style={{ "--acc":g.accent, animationDelay:`${i*.06}s` }}>
                       <div style={{ position:"absolute", top:0, left:0, right:0, height:3, background:`linear-gradient(90deg,${g.accent},${C.gold},${C.pink})` }} />
@@ -586,12 +597,12 @@ export default function NailsByNat() {
             </div>
 
             {/* REVIEWS */}
-            <div style={{ position:"relative", padding:"0 64px 80px", overflow:"hidden" }}>
+            <div style={{ position:"relative", padding:"0 clamp(16px,5vw,64px) 80px", overflow:"hidden" }}>
               
               <div style={{ position:"relative", zIndex:3, maxWidth:1100, margin:"0 auto", paddingTop:0 }}>
                 <div style={{ textAlign:"center", marginBottom:48 }}>
                   <div className="tag" style={{ background:"rgba(201,168,76,.18)", color:C.gold, border:`1.5px solid ${C.gold}44`, display:"inline-flex", marginBottom:14 }}>Reviews</div>
-                  <h2 className="pf" style={{ fontSize:52, fontWeight:900 }}>The Girls Have Spoken 💬</h2>
+                  <h2 className="pf" style={{ fontSize:"clamp(28px,5vw,52px)", fontWeight:900 }}>The Girls Have Spoken 💬</h2>
                 </div>
                 <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(240px,1fr))", gap:18 }}>
                   {reviews.map((r,i)=>(
@@ -607,9 +618,9 @@ export default function NailsByNat() {
             </div>
 
             {/* CTA */}
-            <div style={{ position:"relative", margin:"0 48px 64px", borderRadius:28, overflow:"hidden", background:"rgba(42,31,20,.92)", backdropFilter:"blur(20px)" }}>
+            <div style={{ position:"relative", margin:"0 clamp(8px,3vw,48px) 48px", borderRadius:28, overflow:"hidden", background:"rgba(42,31,20,.92)", backdropFilter:"blur(20px)" }}>
               
-              <div style={{ position:"relative", zIndex:3, padding:"70px 60px 70px", display:"flex", alignItems:"center", justifyContent:"space-between", flexWrap:"wrap", gap:36 }}>
+              <div style={{ position:"relative", zIndex:3, padding:"clamp(40px,8vw,70px) clamp(16px,5vw,60px)", display:"flex", alignItems:"center", justifyContent:"space-between", flexWrap:"wrap", gap:24 }}>
                 <div>
                   <h2 className="pf" style={{ fontSize:58, fontWeight:900, lineHeight:.95, color:"#FAF6EE", marginBottom:14 }}>
                     Ready to <em className="irid-text">slay</em>?
@@ -621,7 +632,7 @@ export default function NailsByNat() {
             </div>
 
             {/* FOOTER */}
-            <div style={{ borderTop:`1px solid rgba(224,212,192,.5)`, padding:"32px 64px", display:"flex", justifyContent:"space-between", alignItems:"center", flexWrap:"wrap", gap:16, background:"rgba(255,255,255,.4)", backdropFilter:"blur(12px)" }}>
+            <div style={{ borderTop:`1px solid rgba(224,212,192,.5)`, padding:"28px clamp(16px,4vw,64px)", display:"flex", flexWrap:"wrap", justifyContent:"space-between", alignItems:"center", flexWrap:"wrap", gap:16, background:"rgba(255,255,255,.4)", backdropFilter:"blur(12px)" }}>
               <div className="pf irid-text" style={{ fontSize:18, fontStyle:"italic", fontWeight:700 }}>Nails by Nat</div>
               <div className="dm" style={{ fontSize:12, color:C.muted }}>456 Glam Ave · Tue–Sat 9am–6pm · (555) NAT-NAIL</div>
               <div style={{ display:"flex", gap:7 }}>
@@ -637,10 +648,10 @@ export default function NailsByNat() {
         {page==="services" && (
           <div style={{ position:"relative", overflow:"hidden" }}>
             
-            <div className="fu" style={{ position:"relative", zIndex:3, maxWidth:1100, margin:"0 auto", padding:"80px 48px 80px" }}>
+            <div className="fu" style={{ position:"relative", zIndex:3, maxWidth:1100, margin:"0 auto", padding:"60px clamp(16px,4vw,48px) 60px" }}>
               <div style={{ marginBottom:52 }}>
                 <div className="tag" style={{ background:"rgba(201,168,76,.18)", color:C.gold, border:`1.5px solid ${C.gold}44`, marginBottom:14 }}>The Menu</div>
-                <h1 className="pf" style={{ fontSize:66, fontWeight:900 }}>All Our Services 💅</h1>
+                <h1 className="pf" style={{ fontSize:"clamp(36px,6vw,66px)", fontWeight:900 }}>All Our Services 💅</h1>
               </div>
               <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(290px,1fr))", gap:18 }}>
                 {services.map((s,i)=>(
@@ -667,12 +678,12 @@ export default function NailsByNat() {
         {page==="gallery" && (
           <div style={{ position:"relative", overflow:"hidden" }}>
             
-            <div className="fu" style={{ position:"relative", zIndex:3, maxWidth:1000, margin:"0 auto", padding:"80px 48px 80px" }}>
+            <div className="fu" style={{ position:"relative", zIndex:3, maxWidth:1000, margin:"0 auto", padding:"60px clamp(16px,4vw,48px) 60px" }}>
               <div style={{ marginBottom:48 }}>
                 <div className="tag" style={{ background:"rgba(240,160,192,.22)", color:"#B06080", border:`1.5px solid ${C.pink}55`, marginBottom:14 }}>Inspo</div>
-                <h1 className="pf" style={{ fontSize:66, fontWeight:900 }}>Nat's Work 🌸</h1>
+                <h1 className="pf" style={{ fontSize:"clamp(36px,6vw,66px)", fontWeight:900 }}>Nat's Work 🌸</h1>
               </div>
-              <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:14 }}>
+              <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(140px,1fr))", gap:12 }}>
                 {gallery.map((g,i)=>(
                   <div key={i} className="gal fu" style={{ "--acc":g.accent, animationDelay:`${i*.06}s` }}>
                     <div style={{ position:"absolute", top:0, left:0, right:0, height:3, background:`linear-gradient(90deg,${g.accent},${C.gold},${C.pink})` }} />
@@ -695,10 +706,10 @@ export default function NailsByNat() {
         {page==="book" && (
           <div style={{ position:"relative", overflow:"hidden" }}>
             
-            <div className="fu" style={{ position:"relative", zIndex:3, maxWidth:640, margin:"0 auto", padding:"80px 32px 80px" }}>
+            <div className="fu" style={{ position:"relative", zIndex:3, maxWidth:640, margin:"0 auto", padding:"60px clamp(16px,4vw,32px) 60px" }}>
               <div style={{ marginBottom:40 }}>
                 <div className="tag" style={{ background:"rgba(201,168,76,.18)", color:C.gold, border:`1.5px solid ${C.gold}44`, marginBottom:14 }}>Reservations</div>
-                <h1 className="pf" style={{ fontSize:52, fontWeight:900, lineHeight:.95 }}>Book with Nat 💅</h1>
+                <h1 className="pf" style={{ fontSize:"clamp(32px,5vw,52px)", fontWeight:900, lineHeight:.95 }}>Book with Nat 💅</h1>
               </div>
 
               {!confirmed && (
@@ -718,7 +729,7 @@ export default function NailsByNat() {
                 <div className="pop glass" style={{ borderRadius:24, padding:"52px 40px", textAlign:"center", position:"relative", overflow:"hidden" }}>
                   <div style={{ position:"absolute", top:0, left:0, right:0, height:4, background:`linear-gradient(90deg,${C.pink},${C.irid1},${C.irid2},${C.gold},${C.irid3})` }} />
                   <div style={{ fontSize:52, marginBottom:16 }}>🎉</div>
-                  <h2 className="pf" style={{ fontSize:42, fontWeight:900, marginBottom:10 }}>You're booked, {name.split(" ")[0]}!</h2>
+                  <h2 className="pf" style={{ fontSize:"clamp(28px,5vw,42px)", fontWeight:900, marginBottom:10 }}>You're booked, {name.split(" ")[0]}!</h2>
                   <div style={{ width:44, height:3, background:`linear-gradient(90deg,${C.pink},${C.irid1},${C.gold})`, borderRadius:3, margin:"0 auto 22px" }} />
                   <p className="dm" style={{ color:C.muted, fontSize:15, marginBottom:6 }}>{selSvc?.emoji} {selSvc?.name} · {selSvc?.price}</p>
                   <p className="dm" style={{ color:C.muted, fontSize:15, marginBottom:6 }}>with {selTech}</p>
