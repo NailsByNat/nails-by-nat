@@ -382,6 +382,7 @@ export default function NailsByNat() {
   const [phone, setPhone]         = useState("");
   const [email, setEmail]         = useState("");
   const [confirmed, setConfirmed] = useState(false);
+  const [menuOpen, setMenuOpen]   = useState(false);
 
   const today = new Date();
   const dates = Array.from({length:14},(_,i)=>{ const d=new Date(today); d.setDate(today.getDate()+i+1); return d; });
@@ -467,22 +468,49 @@ export default function NailsByNat() {
           .gal-grid { grid-template-columns:repeat(2,1fr) !important; }
           .rev-grid { grid-template-columns:1fr !important; }
           .book-grid { grid-template-columns:1fr !important; }
+          .hamburger { display:flex !important; }
         }
+
+        /* HAMBURGER BUTTON */
+        .hamburger { display:none; flex-direction:column; justify-content:center; gap:5px; cursor:pointer; padding:8px; border:none; background:transparent; z-index:300; }
+        .hamburger span { display:block; width:22px; height:2px; background:${C.text}; border-radius:2px; transition:all .3s ease; }
+        .hamburger.open span:nth-child(1) { transform:rotate(45deg) translate(5px,5px); }
+        .hamburger.open span:nth-child(2) { opacity:0; }
+        .hamburger.open span:nth-child(3) { transform:rotate(-45deg) translate(5px,-5px); }
+
+        /* MOBILE DROPDOWN MENU */
+        .mobile-menu { display:none; position:fixed; top:66px; left:0; right:0; background:rgba(245,239,230,.98); backdrop-filter:blur(24px); border-bottom:1px solid rgba(224,212,192,.6); flex-direction:column; padding:16px 20px 24px; gap:4px; z-index:199; }
+        .mobile-menu.open { display:flex; }
+        .mobile-menu .ml { font-family:'DM Sans',sans-serif; font-size:13px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:${C.muted}; padding:14px 16px; border-radius:12px; cursor:pointer; transition:all .2s; border:none; background:transparent; text-align:left; width:100%; }
+        .mobile-menu .ml:hover, .mobile-menu .ml.act { color:${C.text}; background:rgba(255,255,255,.8); }
+        .mobile-menu .ml.book { background:linear-gradient(135deg,${C.pink},${C.irid1},${C.irid2}); color:#fff; margin-top:8px; border-radius:50px; text-align:center; }
       `}</style>
 
       {/* ── NAV ── */}
       <nav style={{ position:"sticky", top:0, zIndex:200, background:"rgba(245,239,230,.88)", backdropFilter:"blur(24px)", borderBottom:`1px solid rgba(224,212,192,.6)`, padding:"0 16px", display:"flex", alignItems:"center", justifyContent:"space-between", height:66 }}>
-        <div onClick={()=>nav("home")} style={{ cursor:"pointer" }}>
+        <div onClick={()=>{ nav("home"); setMenuOpen(false); }} style={{ cursor:"pointer" }}>
           <div className="pf irid-text" style={{ fontSize:22, fontStyle:"italic", lineHeight:1, fontWeight:900 }}>Nails by Nat</div>
           <div className="dm" style={{ fontSize:9, letterSpacing:3, color:C.gold, fontWeight:700, textTransform:"uppercase", marginTop:2 }}>Beauty Studio</div>
         </div>
+        {/* Desktop nav */}
         <div className="nav-links" style={{ display:"flex", gap:4, alignItems:"center" }}>
           {[["home","Home"],["services","Services"],["gallery","Gallery"]].map(([p,l])=>(
             <span key={p} className={`nl ${page===p?"act":""}`} onClick={()=>nav(p)}>{l}</span>
           ))}
           <button className="btn-main" style={{ marginLeft:14, padding:"10px 24px", fontSize:11 }} onClick={()=>nav("book")}>Book Now 💅</button>
         </div>
+        {/* Hamburger button — mobile only */}
+        <button className={`hamburger ${menuOpen?"open":""}`} onClick={()=>setMenuOpen(!menuOpen)} aria-label="Menu">
+          <span /><span /><span />
+        </button>
       </nav>
+
+      {/* Mobile dropdown menu */}
+      <div className={`mobile-menu ${menuOpen?"open":""}`}>
+        {[["home","Home 🏠"],["services","Services 💅"],["gallery","Gallery 🌸"],["book","Book Now 💅"]].map(([p,l])=>(
+          <button key={p} className={`ml ${p==="book"?"book":""} ${page===p?"act":""}`} onClick={()=>{ nav(p); setMenuOpen(false); }}>{l}</button>
+        ))}
+      </div>
 
       {/* content wrapper sits above canvas */}
       <div style={{ position:"relative", zIndex:1 }}>
